@@ -1,54 +1,71 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دليل قليوب</title>
-<style>
-*{box-sizing:border-box}body{font-family:Arial;background:#F7F3EE;margin:0}
-header{background:#111;color:#fff;padding:28px 16px;text-align:center;border-radius:0 0 26px 26px}
-header h1{margin:0;font-size:32px}header h1 span{color:#FFC900}
-header p{color:#BBB;font-size:14px}
-.offer{background:#FFC900;margin:14px 16px 0;padding:12px;border-radius:14px;text-align:center;font-weight:bold}
-.search{padding:14px 16px}.search input{width:100%;padding:14px;border-radius:50px;border:1px solid #E5DDD3;text-align:center;font-size:15px}
-.cats{display:flex;gap:8px;overflow:auto;padding:0 16px}.cats button{white-space:nowrap;background:#fff;border:1px solid #E5DDD3;padding:10px 18px;border-radius:50px;font-weight:bold}.cats button.active{background:#111;color:#fff}
-.sec{padding:16px 16px 0;font-weight:800}
-.grid{padding:12px 16px;display:grid;gap:14px}
-.card{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #F0E9E0;display:block !important}
-.card.vip{border:2px solid #FFC900}
-.card img{width:100%;height:180px;object-fit:cover;display:block}
-.in{padding:14px}.top{display:flex;justify-content:space-between}
-.badge{background:#FFC900;font-size:11px;padding:5px 10px;border-radius:50px;font-weight:bold}
-.badge2{background:#EEE;font-size:11px;padding:5px 10px;border-radius:50px}
-.card h3{margin:10px 0 4px}.stars{color:#E9B44C;font-size:13px}
-.card p{color:#888;font-size:13px;line-height:1.6}
-.btns{display:flex;gap:8px;margin-top:10px}.btns a{flex:1;text-align:center;padding:11px;border-radius:50px;text-decoration:none;font-weight:bold}
-.wa{background:#25D366;color:#fff}.call{background:#111;color:#fff}
-.form{background:#fff;margin:16px;border-radius:24px;padding:20px}
-.form input,.form select,.form textarea{width:100%;padding:13px;border:1px solid #E5DDD3;border-radius:14px;margin-top:10px;font-size:15px}
-.prices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
-.price{border:1px solid #E5DDD3;border-radius:16px;padding:12px;text-align:center;cursor:pointer}
-.price.sel{border:2px solid #111;background:#FFFEF0}
-.send{background:#111;color:#fff;width:100%;padding:15px;border:none;border-radius:50px;font-weight:bold;font-size:16px;margin-top:14px}
-footer{text-align:center;padding:20px;color:#AAA;font-size:13px}
-</style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>دليل قليوب</title>
+<style>*{box-sizing:border-box}body{font-family:Arial;background:#F7F3EE;margin:0}header{background:#111;color:#fff;padding:24px 16px;text-align:center;border-radius:0 0 26px 26px}header h1{margin:0;font-size:30px}header h1 span{color:#FFC900}.two{display:flex;gap:10px;padding:14px 16px}.two button{flex:1;padding:16px;border-radius:18px;border:none;font-weight:800;font-size:16px;cursor:pointer}.two button.on{background:#111;color:#fff}.two button.off{background:#fff;border:1px solid #ddd}.search{padding:0 16px 12px}.search input{width:100%;padding:14px;border-radius:50px;border:1px solid #ddd;text-align:center}.cats{display:flex;gap:8px;overflow:auto;padding:0 16px}.cats button{white-space:nowrap;background:#fff;border:1px solid #ddd;padding:10px 16px;border-radius:50px;font-weight:bold}.cats button.active{background:#111;color:#fff}.grid{padding:12px 16px;display:grid;gap:14px}.card{background:#fff;border-radius:22px;overflow:hidden}.card.vip{border:2px solid #FFC900}.card img{width:100%;height:170px;object-fit:cover}.in{padding:14px}.badge{background:#FFC900;font-size:11px;padding:5px 10px;border-radius:50px;font-weight:bold}.card h3{margin:10px 0 4px}.card p{color:#888;font-size:13px;line-height:1.6}.btns{display:flex;gap:8px;margin-top:10px}.btns a{flex:1;text-align:center;padding:11px;border-radius:50px;text-decoration:none;font-weight:bold}.wa{background:#25D366;color:#fff}.call{background:#111;color:#fff}.box{background:#fff;margin:16px;border-radius:24px;padding:20px}.box h2{margin:0}.box p{color:#888;font-size:14px;line-height:1.7}.plan{border:1px solid #eee;border-radius:16px;padding:14px;margin-top:12px;text-align:center}.plan b{font-size:20px}.plan.hot{border:2px solid #FFC900;background:#FFFEF0}.box input,.box select{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;margin-top:10px}.send{background:#111;color:#fff;width:100%;padding:15px;border:none;border-radius:50px;font-weight:bold;margin-top:14px}footer{text-align:center;padding:20px;color:#AAA}</style>
 </head>
 <body>
-<header><h1>دليل <span>قليوب</span> 📍</h1><p>مطاعم • كافيهات • محلات • صيدليات • كل حاجة في قليوب</p></header>
-<div class="offer">🔥 أول أسبوع مجاناً لأي محل جديد</div>
-<div class="search"><input id="search" placeholder="دور على أي محل..." onkeyup="filter()"></div>
-<div class="cats">
-<button class="active" onclick="cat('all',this)">الكل (20)</button>
-<button onclick="cat('food',this)">🍔 مطاعم</button>
-<button onclick="cat('cafe',this)">☕ كافيهات</button>
-<button onclick="cat('clothes',this)">👕 ملابس</button>
-<button onclick="cat('pharma',this)">💊 صيدليات</button>
-<button onclick="cat('sweet',this)">🍰 حلويات</button>
-<button onclick="cat('service',this)">🔧 خدمات</button>
+<header><h1>دليل <span>قليوب</span> 📍</h1><p>كل قليوب في مكان واحد</p></header>
+
+<div class="two">
+<button id="b1" class="on" onclick="show('client')">🛍️ أنا عميل<br><span style="font-size:12px;font-weight:400">ادور على محل</span></button>
+<button id="b2" class="off" onclick="show('shop')">🏪 أنا تاجر<br><span style="font-size:12px;font-weight:400">ضيف محلي</span></button>
 </div>
-<div class="sec">⭐ محلات مميزة - بتظهر في الأول</div>
-<div class="grid" id="grid">
-<div class="card vip" data-cat="food"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=70&auto=format&fit=crop"><div class="in"><div class="top"><span class="badge">⭐ مميز - 800ج</span><span class="stars">★★★★★ 4.9</span></div><h3>1 - مطعم البركة</h3><p>📍 ميدان قليوب الرئيسي<br>📞 01012345678</p><div class="btns"><a class="wa" href="https://wa.me/201012345678">واتساب</a><a class="call" href="tel:01012345678">اتصال</a></div></div></div>
-<div class="card vip" data-cat="cafe"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=70&auto=format&fit=crop"><div class="in"><div class="top"><span class="badge">⭐ مميز - 800ج</span><span class="stars">★★★★★ 4.8</span></div><h3>2 - كافيه السلطان</h3><p>📍 شارع الساحة<br>📞 01123456789</p><div class="btns"><a class="wa" href="https://wa.me/201123456789">واتساب</a><a class="call" href="tel:01123456789">اتصال</a></div></div></div>
-<div class="card vip" data-cat="sweet"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&q=70&auto=format&fit=crop"><div class="in"><div class="top"><span class="badge">⭐ مميز - 800ج</span><span class="stars">★★★★★ 5.0</span></div><h3>3 - حلواني الدمياطي</h3><p>📍 شارع الجمهورية<br>📞 01234567890</p><div class="btns"><a class="wa" href="https://wa.me/201234567890">واتساب</a><a class="call" href="tel:01234567890">اتصال</a></div></div></div>
-<div class="card" data-cat="food"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=70&auto
+
+<div id="clientView">
+<div class="search"><input id="search" placeholder="دور على أي محل في قليوب..." onkeyup="render()"></div>
+<div class="cats">
+<button class="active" onclick="setCat('all',this)">الكل (20)</button>
+<button onclick="setCat('food',this)">🍔 مطاعم</button>
+<button onclick="setCat('cafe',this)">☕ كافيهات</button>
+<button onclick="setCat('clothes',this)">👕 ملابس</button>
+<button onclick="setCat('pharma',this)">💊 صيدليات</button>
+<button onclick="setCat('sweet',this)">🍰 حلويات</button>
+<button onclick="setCat('service',this)">🔧 خدمات</button>
+</div>
+<div id="grid" class="grid"></div>
+</div>
+
+<div id="shopView" style="display:none">
+<div class="box"><h2>🏪 روّج لمحلك في قليوب</h2><p>الناس في قليوب بتدور على المطاعم والمحلات هنا كل يوم.<br>خلي محلك يظهر قدامهم.</p>
+<div class="plan"><b>مجاني 🎉</b><br>أول أسبوع تجربة<br>ظهور عادي في الدليل</div>
+<div class="plan"><b>150ج</b><br>إضافة دائمة<br>صورة + رقم + واتساب</div>
+<div class="plan hot"><b>800ج ⭐ الأكتر طلباً</b><br>تظهر في أول 3 محلات<br>صورة كبيرة + علامة مميز</div>
+<input id="sName" placeholder="اسم المحل *"><input id="sPhone" placeholder="رقم واتساب المحل *"><input id="sAddr" placeholder="عنوان المحل *">
+<select id="sType"><option>مطعم</option><option>كافيه</option><option>ملابس</option><option>صيدلية</option><option>حلويات</option><option>خدمات</option></select>
+<button class="send" onclick="sendWA()">ابعت طلبك على واتساب 📲</button>
+<p style="text-align:center">هيوصلك على 01020263964</p>
+</div>
+</div>
+
+<footer>دليل قليوب © 2026</footer>
+<script>
+let cur='all';
+let shops=[
+["food",1,"مطعم البركة","ميدان قليوب الرئيسي","01012345678","1517248135467-4c7edcad34c4",1],
+["cafe",2,"كافيه السلطان","شارع الساحة","01123456789","1554118811-1e0d58224f24",1],
+["sweet",3,"حلواني الدمياطي","شارع الجمهورية","01234567890","1558961363-fa8fdf82db35",1],
+["food",4,"مطعم الشام السوري","شارع الجمهورية","01098765432","1565299624946-b28f40a0ae38",0],
+["food",5,"برجر هاوس","شارع الساحة","01187654321","1571091718767-18b5b1457add",0],
+["food",6,"كشري التحرير","ميدان المحطة","01276543210","1603360946369-dc9bb6258143",0],
+["food",7,"فول عم حسن","شارع السوق","01055667788","1563379926898-05f4575a45d8",0],
+["cafe",8,"كافيه روفان","كورنيش قليوب","01122334455","1501339847302-ac426a4a7cbb",0],
+["cafe",9,"قهوة البلدية","شارع الساحة","01299887766","1521017432531-fbd92d768814",0],
+["clothes",10,"كوتشي ستور KOTSHI","مصر اسكندرية الزراعي","01020263964","1441986300917-64674bd600d8",0],
+["clothes",11,"محل الهدى","شارع الجمهورية","01033445566","1445205170230-053b83016050",0],
+["clothes",12,"سنتر النور عبايات","شارع السوق","01144556677","1556906781-9a412961c28c",0],
+["pharma",13,"صيدلية د. أحمد","شارع الساحة 24س","01066778899","1576091160399-112ba8d25d1d",0],
+["pharma",14,"صيدلية النور","ميدان المحطة","01211223344","1587854692152-cbe660dbde88",0],
+["sweet",15,"ألبان زاهر","شارع الجمهورية","01077889900","1488477181946-6428a0291777",0],
+["sweet",16,"عصير أبو عادل","ميدان قليوب","01199008877","1551024506-0bccd828d307",0],
+["service",17,"صيانة موبايل","شارع الساحة","01088990011","1621905251189-08b45d6a269e",0],
+["service",18,"صالون أبو سليم","شارع الجمهورية","01233445566","1585747860715-2ba37e788b70",0],
+["service",19,"مغسلة كار كير","مدخل قليوب","01155667788","1607860108855-64acf2078ed9",0],
+["service",20,"سوبر ماركت المدينة","شارع السوق","01099887766","1581578731548-c64695cc6952",0]
+];
+function show(v){document.getElementById('clientView').style.display=v=='client'?'block':'none';document.getElementById('shopView').style.display=v=='shop'?'block':'none';document.getElementById('b1').className=v=='client'?'on':'off';document.getElementById('b2').className=v=='shop'?'on':'off';window.scrollTo(0,0)}
+function setCat(c,b){document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('active'));b.classList.add('active');cur=c;render()}
+function render(){let q=document.getElementById('search').value.toLowerCase();let h='';shops.forEach(s=>{if(cur!=='all'&&s[0]!==cur)return;if(!s[2].toLowerCase().includes(q))return;let vip=s[6]?'vip':'';let badge=s[6]?'<span class="badge">⭐ مميز - 800ج</span>':'<span>⭐ 4.8</span>';h+=`<div class="card ${vip}"><img src="https://images.unsplash.com/photo-${s[5]}?w=800&q=70&auto=format&fit=crop"><div class="in">${badge}<h3>${s[1]} - ${s[2]}</h3><p>📍 ${s[3]}<br>📞 ${s[4]}</p><div class="btns"><a class="wa" href="https://wa.me/20${s[4].substring(1)}">واتساب</a><a class="call" href="tel:${s[4]}">اتصال</a></div></div></div>`});document.getElementById('grid').innerHTML=h}
+function sendWA(){let n=document.getElementById('sName').value,p=document.getElementById('sPhone').value,a=document.getElementById('sAddr').value,t=document.getElementById('sType').value;if(!n||!p||!a){alert('كمل البيانات');return}window.open('https://wa.me/201020263964?text='+encodeURIComponent('طلب اضافة محل\nالاسم: '+n+'\nالنشاط: '+t+'\nالرقم: '+p+'\nالعنوان: '+a),'_blank')}
+render();
+</script>
+</body></html>
