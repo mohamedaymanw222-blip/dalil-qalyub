@@ -1,18 +1,368 @@
-
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>دليل قليوب | كل محلات قليوب في مكان واحد</title>
-<style>*{box-sizing:border-box}body{font-family:Arial;background:#f5f6fa;margin:0}header{background:#0b3d91;color:#fff;padding:20px;text-align:center}header h1{margin:0;font-size:32px}header p{color:#ffd700}.search{padding:12px}.search input{width:100%;padding:14px;border-radius:25px;border:1px solid #ddd;font-size:16px;text-align:center}.cats{display:flex;gap:8px;overflow:auto;padding:0 12px}.cats button{white-space:nowrap;background:#fff;border:1px solid #ddd;padding:10px 18px;border-radius:20px;font-weight:bold}.cats button.active{background:#0b3d91;color:#fff}.grid{padding:12px;display:grid;gap:12px}.card{background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;box-shadow:0 2px 8px #0001;position:relative}.card.vip{border:2px solid #ffb400;background:#fffbe6}.card img{width:80px;height:80px;border-radius:12px;object-fit:cover}.card h3{margin:0;font-size:17px}.card p{margin:4px 0;color:#666;font-size:13px}.stars{color:#ffb400}.card a{background:#25D366;color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:bold;display:inline-block;margin-top:6px}.vip-badge{background:#ffb400;color:#111;font-size:11px;padding:3px 8px;border-radius:10px;font-weight:bold;position:absolute;top:10px;left:10px}.add{background:#111;color:#fff;text-align:center;padding:18px;margin:12px;border-radius:16px}.add a{display:inline-block;background:#ffcc00;color:#111;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:8px}footer{background:#111;color:#fff;text-align:center;padding:15px}</style>
-</head>
-<body>
-<header><h1>📍 دليل قليوب</h1><p>كل محلات وخدمات قليوب في مكان واحد</p><p>اكتر من 120 محل وخدمة</p></header>
-<div class="search"><input id="search" placeholder="🔍 دور على محل... مطعم، كوتشي، صيدلية..." onkeyup="filter()"></div>
-<div class="cats"><button class="active" onclick="cat('all',this)">الكل</button><button onclick="cat('food',this)">🍔 مطاعم</button><button onclick="cat('clothes',this)">👟 ملابس وكوتشيات</button><button onclick="cat('pharma',this)">💊 صيدليات</button><button onclick="cat('service',this)">🔧 خدمات</button></div>
-<div class="grid">
-<div class="card vip" data-cat="clothes"><span class="vip-badge">⭐ محل مميز</span><img loading="lazy" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=60&auto=format&fit=crop"><div><h3>كوتشي ستور - KOTSHI</h3><div class="stars">★★★★★ (124)</div><p>📍 شارع مصر اسكندرية الزراعي - قليوب<br>🕐 يوميا 10ص - 11م</p><a href="https://wa.me/201020263964?text=جاي من دليل قليوب">واتساب 📲</a> <a href="tel:01020263964" style="background:#111">اتصل 📞</a></div></div>
-<div class="card" data-cat="food"><img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=60&auto=format&fit=crop"><div><h3>مطعم البركة</h3><div class="stars">★★★★☆ (89)</div><p>📍 ميدان قليوب الرئيسي<br>🕐 يوميا 11ص - 1ص</p><a href="https://wa.me/201020263964?text=عايز اضيف مطعم البركة">واتساب 📲</a></div></div>
-<div class="card" data-cat="pharma"><img loading="lazy" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=60&auto=format&fit=crop"><div><h3>صيدلية الدكتور أحمد</h3><div class="stars">★★★★★ (210)</div><p>📍 شارع الساحة - قليوب<br>🕐 24 ساعة - توصيل مجاني</p><a href="https://wa.me/201020263964?text=عايز اضيف صيدلية">واتساب 📲</a></div></div>
-<div class="card" data-cat="service"><img loading="lazy" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&q=60&auto=format&fit=crop"><div><h3>مركز الصيانة - موبايلات</h3><div class="stars">★★★★☆ (67)</div><p>📍 شارع الجمهورية - قليوب</p><a href="https://wa.me/201020263964?text=عايز اضيف مركز صيانة">واتساب 📲</a></div></div>
-</div>
-<div class="add"><h3>عندك محل في قليوب؟ 📣</h3><p>ضيف محلك مجانا دلوقتي، العرض لفترة محدودة</p><a href="https://wa.me/201020263964?text=عايز اضيف محلي في دليل قليوب مجانا">➕ ضيف محلك مجانا</a></div>
-<footer>دليل قليوب © 2026<br>واتساب: 01020263964</footer>
-<script>function cat(c,b){document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.card').forEach(card=>{card.style.display=(c=='all'||card.dataset.cat==c)?'flex':'none'})}function filter(){let v=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(card=>{card.style.display=card.innerText.toLowerCase().includes(v)?'flex':'none'})}</script>
-</body></html>
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>دليل قليوب | كل محلات قليوب في مكان واحد</title>  
+<style>  
+*{box-sizing:border-box}  
+body{font-family:Arial,sans-serif;background:#f5f6fa;margin:0;color:#222}  
+header{background:#0b3d91;color:white;padding:25px 15px;text-align:center}  
+header h1{margin:0;font-size:30px}  
+header p{color:#ffdf55;margin-bottom:0}  
+main{max-width:850px;margin:auto;padding:12px}  
+.panel,.card{background:white;padding:16px;border-radius:15px;margin:12px 0;box-shadow:0 2px 8px #0001}  
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}  
+button{border:0;background:#0b3d91;color:white;padding:12px 17px;border-radius:9px;font-size:15px;cursor:pointer;margin:4px 0}  
+button.secondary{background:#333}  
+button.gold{background:#ffcc00;color:#111}  
+button:disabled{opacity:.5}  
+.cats{display:flex;gap:7px;overflow:auto;padding:8px 0}  
+.cats button{white-space:nowrap}  
+.cats button.active{background:#ffcc00;color:#111}  
+.grid{display:grid;gap:10px}  
+.card{display:flex;gap:12px;align-items:flex-start}  
+.card img{width:90px;height:90px;object-fit:cover;border-radius:10px}  
+.card h3{margin:0 0 7px}  
+.card p{font-size:13px;color:#666;margin:5px 0}  
+.card a{color:#0b3d91;overflow-wrap:anywhere}  
+.muted{color:#666;font-size:13px}  
+.hidden{display:none!important}  
+.notice{background:#fff6d8;padding:12px;border-radius:10px;font-size:14px}  
+#message{padding:10px;border-radius:8px;margin:8px 0;background:#e8f2ff}  
+footer{background:#111;color:white;text-align:center;padding:18px;margin-top:25px}  
+</style>  
+</head>  
+<body>  <header>  
+<h1>📍 دليل قليوب</h1>  
+<p>كل محلات وخدمات قليوب البلد في مكان واحد</p>  
+<p>ابحث عن المحل أو أضف محلك بنفسك</p>  
+</header>  <main>  
+<div id="message" class="hidden"></div>  <section class="panel">  
+<h2>👤 حساب أصحاب المحلات</h2>  
+<div id="authArea">  
+<input id="email" type="email" placeholder="البريد الإلكتروني">  
+<input id="password" type="password" placeholder="كلمة المرور">  
+<button onclick="signUp()">إنشاء حساب</button>  
+<button class="secondary" onclick="signIn()">تسجيل الدخول</button>  
+<p class="muted">قد تحتاج إلى تأكيد بريدك الإلكتروني قبل تسجيل الدخول.</p>  
+</div>  
+<div id="userArea" class="hidden">  
+<p id="userInfo"></p>  
+<button class="secondary" onclick="signOut()">تسجيل الخروج</button>  
+</div>  
+</section>  <section id="addArea" class="panel hidden">  
+<h2>➕ أضف محلك إلى دليل قليوب</h2>  
+<p class="notice">إضافة المحل مجانية خلال أول أسبوعين من إطلاق الدليل. ستتم مراجعة البيانات قبل النشر.</p>  
+<form id="shopForm">  
+<input id="shopName" required placeholder="اسم المحل">  
+<select id="category" required>  
+<option value="">اختر القسم</option>  
+<option value="food">مطاعم ومأكولات</option>  
+<option value="clothes">ملابس وكوتشيات</option>  
+<option value="pharma">صيدليات</option>  
+<option value="service">خدمات وصيانة</option>  
+<option value="other">أخرى</option>  
+</select>  
+<textarea id="description" placeholder="وصف المحل والخدمات"></textarea>  
+<input id="phone" type="tel" placeholder="رقم الهاتف">  
+<input id="address" required placeholder="عنوان المحل داخل قليوب البلد">  
+<input id="facebook" type="url" placeholder="رابط صفحة فيسبوك">  
+<label>صور المحل (اختياري)</label>  
+<input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>  
+<button id="submitBtn" type="submit" class="gold">إرسال للمراجعة</button>  
+</form>  
+</section>  <section>  
+<h2>🏪 المحلات والخدمات</h2>  
+<input id="search" placeholder="🔍 ابحث عن محل أو خدمة..." oninput="renderShops()">  
+<div class="cats">  
+<button class="active" onclick="chooseCategory('all',this)">الكل</button>  
+<button onclick="chooseCategory('food',this)">🍔 مطاعم</button>  
+<button onclick="chooseCategory('clothes',this)">👟 ملابس</button>  
+<button onclick="chooseCategory('pharma',this)">💊 صيدليات</button>  
+<button onclick="chooseCategory('service',this)">🔧 خدمات</button>  
+<button onclick="chooseCategory('other',this)">أخرى</button>  
+</div>  
+<div id="shops" class="grid">  
+<p class="muted">جاري تحميل المحلات...</p>  
+</div>  
+</section>  
+</main>  <footer>  
+دليل قليوب © 2026  
+<br>  
+قليوب البلد فقط  
+</footer>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  <script>  
+const SUPABASE_URL = "https://nyrxvwlzbyudqfdafmgz.supabase.co";  
+const SUPABASE_KEY = "sb_publishable_MFAVkW6PnCtstjxLUPavnw_FO7Fplxb";  
+const BUCKET = "Shop-imay";  
+  
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);  
+  
+let currentUser = null;  
+let shops = [];  
+let selectedCategory = "all";  
+  
+function message(text){  
+  const box = document.getElementById("message");  
+  box.textContent = text;  
+  box.classList.remove("hidden");  
+  window.scrollTo({top:0,behavior:"smooth"});  
+}  
+  
+function clearMessage(){  
+  document.getElementById("message").classList.add("hidden");  
+}  
+  
+function updateAuth(user){  
+  currentUser = user || null;  
+  document.getElementById("authArea").classList.toggle("hidden",!!user);  
+  document.getElementById("userArea").classList.toggle("hidden",!user);  
+  document.getElementById("addArea").classList.toggle("hidden",!user);  
+  
+  if(user){  
+    document.getElementById("userInfo").textContent =  
+      "تم تسجيل الدخول: " + user.email;  
+  }  
+}  
+  
+async function signUp(){  
+  clearMessage();  
+  const email = document.getElementById("email").value.trim();  
+  const password = document.getElementById("password").value;  
+  
+  if(!email || password.length < 6){  
+    message("اكتب بريدك الإلكتروني وكلمة مرور لا تقل عن 6 أحرف.");  
+    return;  
+  }  
+  
+  const {error} = await db.auth.signUp({email,password});  
+  
+  if(error) return message("تعذر إنشاء الحساب: " + error.message);  
+  message("تم إرسال طلب إنشاء الحساب. راجع بريدك الإلكتروني إذا طُلب منك التأكيد.");  
+}  
+  
+async function signIn(){  
+  clearMessage();  
+  const email = document.getElementById("email").value.trim();  
+  const password = document.getElementById("password").value;  
+  
+  const {data,error} = await db.auth.signInWithPassword({email,password});  
+  
+  if(error) return message("تعذر تسجيل الدخول: " + error.message);  
+  
+  updateAuth(data.user);  
+  message("تم تسجيل الدخول بنجاح.");  
+}  
+  
+async function signOut(){  
+  await db.auth.signOut();  
+  updateAuth(null);  
+  message("تم تسجيل الخروج.");  
+}  
+  
+async function uploadPhotos(files){  
+  const paths = [];  
+  
+  for(const file of files){  
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){  
+      throw new Error("الصور يجب أن تكون JPG أو PNG أو WEBP.");  
+    }  
+  
+    if(file.size > 5 * 1024 * 1024){  
+      throw new Error("حجم كل صورة يجب ألا يزيد عن 5 ميجابايت.");  
+    }  
+  
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");  
+    const path = currentUser.id + "/" + Date.now() + "_" +  
+      Math.random().toString(36).slice(2) + "_" + safeName;  
+  
+    const {error} = await db.storage.from(BUCKET).upload(path,file,{  
+      cacheControl:"3600",  
+      upsert:false,  
+      contentType:file.type  
+    });  
+  
+    if(error) throw error;  
+    paths.push(path);  
+  }  
+  
+  return paths;  
+}  
+  
+document.getElementById("shopForm").addEventListener("submit",async function(e){  
+  e.preventDefault();  
+  clearMessage();  
+  
+  if(!currentUser){  
+    message("سجل الدخول أولاً.");  
+    return;  
+  }  
+  
+  const button = document.getElementById("submitBtn");  
+  button.disabled = true;  
+  button.textContent = "جاري إرسال البيانات...";  
+  
+  let uploadedPaths = [];  
+  
+  try{  
+    const files = Array.from(document.getElementById("photos").files);  
+  
+    if(files.length > 5){  
+      throw new Error("يمكنك إضافة 5 صور كحد أقصى.");  
+    }  
+  
+    if(files.length){  
+      uploadedPaths = await uploadPhotos(files);  
+    }  
+  
+    const shop = {  
+      owner_id:currentUser.id,  
+      shop_name:document.getElementById("shopName").value.trim(),  
+      category:document.getElementById("category").value,  
+      description:document.getElementById("description").value.trim(),  
+      phone:document.getElementById("phone").value.trim(),  
+      address:document.getElementById("address").value.trim(),  
+      facebook_url:document.getElementById("facebook").value.trim(),  
+      image_urls:uploadedPaths,  
+      status:"pending"  
+    };  
+  
+    const {error} = await db.from("shops").insert(shop);  
+  
+    if(error) throw error;  
+  
+    this.reset();  
+    message("تم إرسال المحل بنجاح، وهو الآن تحت المراجعة.");  
+  }catch(error){  
+    message("لم نتمكن من إضافة المحل: " + error.message);  
+  }finally{  
+    button.disabled = false;  
+    button.textContent = "إرسال للمراجعة";  
+  }  
+});  
+  
+function chooseCategory(category,button){  
+  selectedCategory = category;  
+  document.querySelectorAll(".cats button").forEach(b=>b.classList.remove("active"));  
+  button.classList.add("active");  
+  renderShops();  
+}  
+  
+async function getPhotoUrl(path){  
+  if(!path) return "";  
+  
+  const {data,error} = await db.storage  
+    .from(BUCKET)  
+    .createSignedUrl(path,3600);  
+  
+  if(error) return "";  
+  return data.signedUrl;  
+}  
+  
+async function renderShops(){  
+  const container = document.getElementById("shops");  
+  const query = document.getElementById("search").value.trim().toLowerCase();  
+  
+  const filtered = shops.filter(shop=>{  
+    const matchesCategory =  
+      selectedCategory === "all" || shop.category === selectedCategory;  
+  
+    const text = [  
+      shop.shop_name,  
+      shop.description,  
+      shop.address,  
+      shop.category  
+    ].join(" ").toLowerCase();  
+  
+    return matchesCategory && text.includes(query);  
+  });  
+  
+  if(!filtered.length){  
+    container.innerHTML = "<p class='muted'>لا توجد محلات منشورة في هذا القسم حتى الآن.</p>";  
+    return;  
+  }  
+  
+  container.innerHTML = "";  
+  
+  for(const shop of filtered){  
+    const card = document.createElement("article");  
+    card.className = "card";  
+  
+    const image = document.createElement("img");  
+    image.alt = "صورة المحل";  
+    image.src = "https://placehold.co/100x100?text=Shop";  
+  
+    if(shop.image_urls && shop.image_urls.length){  
+      const url = await getPhotoUrl(shop.image_urls[0]);  
+      if(url) image.src = url;  
+    }  
+  
+    const details = document.createElement("div");  
+    const title = document.createElement("h3");  
+    title.textContent = shop.shop_name;  
+  
+    const description = document.createElement("p");  
+    description.textContent = shop.description || "";  
+  
+    const address = document.createElement("p");  
+    address.textContent = shop.address ? "📍 " + shop.address : "";  
+  
+    details.append(title,description,address);  
+  
+    if(shop.phone){  
+      const phone = document.createElement("p");  
+      phone.textContent = "📞 " + shop.phone;  
+      details.append(phone);  
+  
+      const call = document.createElement("a");  
+      call.href = "tel:" + shop.phone;  
+      call.textContent = "اتصال";  
+      details.append(call);  
+    }  
+  
+    if(shop.facebook_url){  
+      const facebook = document.createElement("p");  
+      const link = document.createElement("a");  
+      link.href = shop.facebook_url;  
+      link.target = "_blank";  
+      link.rel = "noopener noreferrer";  
+      link.textContent = "صفحة فيسبوك";  
+      facebook.append(link);  
+      details.append(facebook);  
+    }  
+  
+    card.append(image,details);  
+    container.append(card);  
+  }  
+}  
+  
+async function loadShops(){  
+  const {data,error} = await db  
+    .from("shops")  
+    .select("*")  
+    .eq("status","approved")  
+    .order("created_at",{ascending:false});  
+  
+  if(error){  
+    document.getElementById("shops").textContent =  
+      "تعذر تحميل المحلات: " + error.message;  
+    return;  
+  }  
+  
+  shops = data || [];  
+  renderShops();  
+}  
+  
+async function start(){  
+  const {data} = await db.auth.getSession();  
+  updateAuth(data.session ? data.session.user : null);  
+  
+  db.auth.onAuthStateChange((_event,session)=>{  
+    updateAuth(session ? session.user : null);  
+  });  
+  
+  await loadShops();  
+}  
+  
+start();  
+</script>  </body>  
+</html>
