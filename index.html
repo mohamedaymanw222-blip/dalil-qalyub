@@ -63,3 +63,58 @@ merchantForm.addEventListener('submit',async e=>{
   const imageUrl=SUPABASE_URL+'/storage/v1/object/public/'+BUCKET+'/'+uploadedPath;
   const payload={owner_id:null,shop_name:document.getElementById('shopName').value.trim(),category:document.getElementById('category').value,description:document.getElementById('description').value.trim(),phone,address:document.getElementById('address').value.trim(),facebook_url:document.getElementById('facebook').value.trim(),image_urls:[imageUrl],status:'pending'};
   const res=await fetch(SUPABASE_URL+'/rest/v1/shops',{method:'POST',headers:{...headers(),'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)});if(!res.ok)throw new Error('تعذر حفظ الطلب في قاعدة البيانات.');toast.textContent='وصل طلبك وصورتك بنجاح، وهو قيد المراجعة. لن يظهر المحل إلا بعد الموافقة.';toast.style.display='block'
+
+alter table public.shops
+alter column image_url drop not null;
+
+insert into public.shops
+(name, category, phone, address, image_url, description, status)
+values
+('صيدلية الشاذلي','صيدليات','01273457773',
+'بجوار مجلس مدينة قليوب','',
+'بيانات منشورة لنشاط محلي - بانتظار التحقق','pending'),
+
+('ماركت كازيون','سوبر ماركت','01094443425',
+'مدينة قليوب','',
+'فرع قليوب - بانتظار التحقق','pending'),
+
+('ماركت عبدالله العثيم','سوبر ماركت','01010939505',
+'شارع الثلاثيني - قليوب','',
+'فرع قليوب - بانتظار التحقق','pending'),
+
+('مطعم الضبع','مطاعم','01023346465',
+'مدينة قليوب','',
+'مطعم فول وطعمية - بانتظار التحقق','pending'),
+
+('شاورما الشامي','مطاعم','01021276285',
+'مدينة قليوب','',
+'مطعم شاورما - بانتظار التحقق','pending'),
+
+('نيولوك ستور','أخرى','01143342950',
+'شارع التحرير - قليوب البلد','',
+'مستحضرات تجميل - بانتظار التحقق','pending'),
+
+('Oka Store','ملابس','01153614326',
+'الساحة - شارع الأوقاف - قليوب','',
+'محل ملابس - بانتظار التحقق','pending'),
+
+('الغنام ستور','ملابس','01024348000',
+'شارع السلطان حسين - قليوب','',
+'أحذية وشنط - بانتظار التحقق','pending'),
+
+('Drake Store','ملابس','01200000840',
+'شارع نادي باريس - قليوب البلد','',
+'أحذية وشنط - بانتظار التحقق','pending'),
+
+('Roka Store','أخرى','01128982927',
+'شارع العوام - قليوب البلد','',
+'مستحضرات تجميل - بانتظار التحقق','pending'),
+
+('Azzam Print','خدمات','01113574449',
+'شارع ملوك - أرض الجمعية - قليوب','',
+'طباعة وهدايا - بانتظار التحقق','pending'),
+
+('SaraWear','ملابس','01066531612',
+'شارع قليوب - قليوب','',
+'ملابس حريمي - بانتظار التحقق','pending');
+  
